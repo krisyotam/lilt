@@ -1,0 +1,37 @@
+[package]
+name = "lilt"
+version = "2.0.0"
+edition = "2024"
+license = "0BSD"
+description = "Local voice dictation for Linux, built with Rust and GPUI"
+publish = false
+
+[features]
+default = ["desktop"]
+desktop = ["dep:gpui", "dep:x11rb"]
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "6"
+gpui = { version = "=0.2.2", default-features = false, features = ["x11", "font-kit"], optional = true }
+ksni = { version = "0.3.7", default-features = false, features = ["async-io", "blocking"] }
+# GPUI's xattr 0.2 dependency still references Linux ENOATTR.
+libc = "=0.2.186"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "multipart", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tiny_http = "0.12"
+unicode-segmentation = "1"
+uuid = { version = "1", features = ["v4"] }
+# The bar moves its own window; GPUI 0.2.2 can only resize on X11.
+x11rb = { version = "0.13", default-features = false, features = ["randr"], optional = true }
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.release]
+lto = "thin"
+strip = true

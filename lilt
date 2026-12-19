@@ -1,0 +1,9 @@
+#!/bin/sh
+# Native Rust/GPUI launcher.
+set -eu
+root=$(dirname "$(readlink -f "$0")")
+for binary in "$root/target/release/lilt" "$root/target/debug/lilt"; do
+    if [ -x "$binary" ]; then exec "$binary" "$@"; fi
+done
+printf '%s\n' 'lilt: native binary not built. Run cargo build --release --locked in the checkout.' >&2
+exit 1

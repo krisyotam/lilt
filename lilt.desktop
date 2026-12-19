@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=lilt
+Comment=Local voice dictation
+Exec=lilt
+Icon=lilt
+Terminal=false
+Categories=Utility;Audio;
+StartupWMClass=lilt
